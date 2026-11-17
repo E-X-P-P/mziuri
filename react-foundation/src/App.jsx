@@ -1,55 +1,41 @@
-import { CORE_CONCEPTS } from "./data.js";
-import CoreConcept from "./components/CoreConcept.jsx";
-import Header from "./components/Header.jsx";
-import TabButton from "./components/TabButton.jsx";
-<TabButton />
+import { CORE_CONCEPTS } from "./data";
+import CoreConcept from "./components/CoreConcept";
+import Header from "./components/Header";
+import TabButton from "./components/TabButton";
 
 function App() {
+  let selectedTopic = "Please Choose A Topic";
+
+  function handleClick(value) {
+    selectedTopic = value;
+    console.log(selectedTopic);
+  }
+
   return (
     <div>
       <Header />
-
       <main>
         <section id="core-concepts">
-          <h2>core concepts</h2>
+          <h2>Core Concepts</h2>
           <ul>
-            <CoreConcept
-              image={CORE_CONCEPTS[0].image}
-              title={CORE_CONCEPTS[0].title}
-              description={CORE_CONCEPTS[0].description}
-            />
-
-            <CoreConcept
-              image={CORE_CONCEPTS[1].image}
-              title={CORE_CONCEPTS[1].title}
-              description={CORE_CONCEPTS[1].description}
-            />
-
-            <CoreConcept
-              image={CORE_CONCEPTS[2].image}
-              title={CORE_CONCEPTS[2].title}
-              description={CORE_CONCEPTS[2].description}
-            />
-
-            <CoreConcept
-              image={CORE_CONCEPTS[3].image}
-              title={CORE_CONCEPTS[3].title}
-              description={CORE_CONCEPTS[3].description}
-            />
+            <CoreConcept {...CORE_CONCEPTS[0]} />
+            <CoreConcept {...CORE_CONCEPTS[1]} />
+            <CoreConcept {...CORE_CONCEPTS[2]} />
+            <CoreConcept {...CORE_CONCEPTS[3]} />
           </ul>
         </section>
         <section id="examples">
           <h2>Examples</h2>
           <menu>
-            <TabButton />
-            <TabButton />
-            <TabButton />
-            <TabButton />
+            <TabButton onSelect={() => handleClick("components")}>
+              components
+            </TabButton>
+            <TabButton onSelect={() => handleClick("jsx")}>jsx</TabButton>
+            <TabButton onSelect={() => handleClick("props")}>props</TabButton>
+            <TabButton onSelect={() => handleClick("state")}>state</TabButton>
           </menu>
         </section>
-
-
-        <h2>Time to get started!</h2>
+        {selectedTopic}
       </main>
     </div>
   );

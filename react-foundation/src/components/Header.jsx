@@ -1,19 +1,19 @@
-import coreConceptsImg from "../assets/react-core-concepts.png";
+import reactCoreConceptsImg from "../assets/react-core-concepts.png";
 
-const titles = ["fundamentals", "crucial", "core"];
+const titles = ["Fundamentals", "Crucial", "Core"];
 
-function gotRandomInt() {
+function getRandomInt() {
   return Math.floor(Math.random() * titles.length);
 }
 
 export default function Header() {
   return (
     <header>
-      <img src={coreConceptsImg} alt="Stylized atom" />
+      <img src={reactCoreConceptsImg} alt="Stylized atom" />
       <h1>React Essentials</h1>
       <p>
-        {titles[gotRandomInt()]} React concepts you will need
-        for almost any app you are going to build!
+        {titles[getRandomInt()]} React concepts you will need for almost any app
+        you are going to build!
       </p>
     </header>
   );
